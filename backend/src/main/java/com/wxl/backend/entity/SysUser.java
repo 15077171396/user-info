@@ -1,5 +1,6 @@
 package com.wxl.backend.entity;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 import com.baomidou.mybatisplus.annotation.FieldFill;
@@ -21,6 +22,21 @@ public class SysUser {
     private String nickname;
 
     private String avatar;
+
+    /** 个人简介 */
+    private String bio;
+
+    /** 性别：0-未知 1-男 2-女 */
+    private Integer gender;
+
+    /** 生日 */
+    private LocalDate birthday;
+
+    /** 个人标签，JSON 数组字符串 */
+    private String tags;
+
+    /** 角色：admin / user */
+    private String role;
 
     /** 1-正常 2-禁用 3-锁定 */
     private Integer status;

@@ -1,6 +1,11 @@
 spring:
   application:
     name: backend
+  servlet:
+    multipart:
+      # 头像上传限制，与业务校验保持一致
+      max-file-size: 2MB
+      max-request-size: 3MB
   config:
     # 本地私有配置（数据库密码、邮箱授权码等），文件不进版本库
     import: optional:classpath:application-local.yaml
@@ -64,7 +69,8 @@ logging:
 
 server:
   # 部署在 Nginx 等反向代理之后时改为 framework，getRemoteAddr() 才能取到真实客户端 IP（IP 限流依赖它）
-  forward-headers-strategy: none
+  # 注意：开启后必须保证应用只接受可信代理的流量，否则客户端可伪造 X-Forwarded-For 绕过限流
+  forward-headers-strategy: framework
 
 sa-token:
   # 前端通过请求头 satoken 携带 token
@@ -82,3 +88,8 @@ sa-token:
   is-read-cookie: false
   # 不打印启动 banner
   is-print: false
+
+app:
+  upload:
+    # 头像存储目录，相对路径基于应用启动目录
+    avatar-dir: ./uploads/avatar

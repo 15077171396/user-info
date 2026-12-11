@@ -2,7 +2,7 @@
 import type { FormInstance, FormRules } from 'element-plus'
 import AuthLayout from '../layouts/AuthLayout.vue'
 import { register, sendRegisterCode } from '../api/auth'
-import type { RegisterRequest } from '../api'
+import type { RegisterRequest } from '../api/auth'
 
 interface RegisterForm extends RegisterRequest {
   confirmPassword: string

@@ -5,6 +5,561 @@ export type ClientOptions = {
 };
 
 /**
+ * 编辑用户请求
+ */
+export type UserUpdateRequest = {
+    /**
+     * 昵称
+     */
+    nickname: string;
+    /**
+     * 头像URL，传空可清除
+     */
+    avatar?: string;
+    /**
+     * 个人简介
+     */
+    bio?: string;
+    /**
+     * 性别：0-未知 1-男 2-女
+     */
+    gender?: number;
+    /**
+     * 生日
+     */
+    birthday?: string;
+    /**
+     * 个人标签，最多 10 个，每个不超过 20 字
+     */
+    tags?: Array<string>;
+    /**
+     * 角色ID列表，null 表示不修改，空数组表示清空
+     */
+    roleIds?: Array<number>;
+    /**
+     * 状态：1-正常 2-禁用 3-锁定
+     */
+    status: number;
+};
+
+/**
+ * 统一响应结构
+ */
+export type ResultUserVo = {
+    /**
+     * 业务状态码，200 表示成功
+     */
+    code?: number;
+    /**
+     * 提示信息
+     */
+    message?: string;
+    data?: UserVo;
+};
+
+/**
+ * 角色简要信息
+ */
+export type RoleBriefVo = {
+    /**
+     * 角色ID
+     */
+    roleId?: number;
+    /**
+     * 角色名称
+     */
+    roleName?: string;
+    /**
+     * 角色标识
+     */
+    roleKey?: string;
+};
+
+/**
+ * 用户信息（邮箱已脱敏）
+ */
+export type UserVo = {
+    /**
+     * 用户ID
+     */
+    userId?: number;
+    /**
+     * 昵称
+     */
+    nickname?: string;
+    /**
+     * 头像URL
+     */
+    avatar?: string;
+    /**
+     * 个人简介
+     */
+    bio?: string;
+    /**
+     * 性别：0-未知 1-男 2-女
+     */
+    gender?: number;
+    /**
+     * 生日
+     */
+    birthday?: string;
+    /**
+     * 个人标签
+     */
+    tags?: Array<string>;
+    /**
+     * 兼容字段：拥有 admin 角色返回 admin，否则返回 user
+     */
+    role?: string;
+    /**
+     * 用户角色列表
+     */
+    roles?: Array<RoleBriefVo>;
+    /**
+     * 状态：1-正常 2-禁用 3-锁定
+     */
+    status?: number;
+    /**
+     * 邮箱（脱敏）
+     */
+    email?: string;
+    /**
+     * 创建时间
+     */
+    createdAt?: string;
+    /**
+     * 更新时间
+     */
+    updatedAt?: string;
+    /**
+     * 最后登录时间
+     */
+    lastLoginAt?: string;
+    /**
+     * 锁定截止时间
+     */
+    lockedUntil?: string;
+};
+
+/**
+ * 编辑角色请求
+ */
+export type RoleUpdateRequest = {
+    /**
+     * 角色名称
+     */
+    roleName: string;
+    /**
+     * 角色标识，字母开头，仅含字母、数字、下划线
+     */
+    roleKey: string;
+    /**
+     * 显示顺序，默认 0
+     */
+    sort?: number;
+    /**
+     * 状态：1-正常 2-禁用，默认 1
+     */
+    status?: number;
+    /**
+     * 备注
+     */
+    remark?: string;
+};
+
+/**
+ * 统一响应结构
+ */
+export type ResultRoleVo = {
+    /**
+     * 业务状态码，200 表示成功
+     */
+    code?: number;
+    /**
+     * 提示信息
+     */
+    message?: string;
+    data?: RoleVo;
+};
+
+/**
+ * 角色信息
+ */
+export type RoleVo = {
+    /**
+     * 角色ID
+     */
+    roleId?: number;
+    /**
+     * 角色名称
+     */
+    roleName?: string;
+    /**
+     * 角色标识
+     */
+    roleKey?: string;
+    /**
+     * 显示顺序
+     */
+    sort?: number;
+    /**
+     * 状态：1-正常 2-禁用
+     */
+    status?: number;
+    /**
+     * 备注
+     */
+    remark?: string;
+    /**
+     * 创建时间
+     */
+    createTime?: string;
+    /**
+     * 更新时间
+     */
+    updateTime?: string;
+};
+
+/**
+ * 角色权限分配请求
+ */
+export type RolePermissionRequest = {
+    /**
+     * 权限ID列表，全量覆盖，传空数组表示清空
+     */
+    permissionIds?: Array<number>;
+};
+
+/**
+ * 统一响应结构
+ */
+export type ResultVoid = {
+    /**
+     * 业务状态码，200 表示成功
+     */
+    code?: number;
+    /**
+     * 提示信息
+     */
+    message?: string;
+    /**
+     * 业务数据
+     */
+    data?: {
+        [key: string]: unknown;
+    };
+};
+
+/**
+ * 修改密码请求
+ */
+export type ChangePasswordRequest = {
+    /**
+     * 原密码
+     */
+    oldPassword: string;
+    /**
+     * 新密码，8-16 位且同时包含字母和数字
+     */
+    newPassword: string;
+    /**
+     * 确认新密码
+     */
+    confirmPassword: string;
+};
+
+/**
+ * 编辑昵称请求
+ */
+export type UpdateNicknameRequest = {
+    /**
+     * 昵称
+     */
+    nickname: string;
+};
+
+/**
+ * 编辑个人资料请求（角色不可自行修改）
+ */
+export type UpdateProfileInfoRequest = {
+    /**
+     * 个人简介
+     */
+    bio?: string;
+    /**
+     * 性别：0-未知 1-男 2-女
+     */
+    gender?: number;
+    /**
+     * 生日
+     */
+    birthday?: string;
+    /**
+     * 个人标签，最多 10 个，每个不超过 20 字
+     */
+    tags?: Array<string>;
+};
+
+/**
+ * 更换邮箱请求
+ */
+export type ChangeEmailRequest = {
+    /**
+     * 新邮箱
+     */
+    email: string;
+    /**
+     * 发送到新邮箱的 6 位验证码
+     */
+    code: string;
+};
+
+/**
+ * 编辑权限请求
+ */
+export type PermissionUpdateRequest = {
+    /**
+     * 父权限ID，0 或空表示根节点
+     */
+    parentId?: number;
+    /**
+     * 权限名称
+     */
+    permissionName: string;
+    /**
+     * 类型：1-目录 2-菜单 3-按钮
+     */
+    type: number;
+    /**
+     * 权限标识，按钮必填
+     */
+    perms?: string;
+    /**
+     * 路由地址，目录/菜单必填
+     */
+    path?: string;
+    /**
+     * 前端组件路径，菜单必填
+     */
+    component?: string;
+    /**
+     * 菜单图标
+     */
+    icon?: string;
+    /**
+     * 显示顺序，默认 0
+     */
+    sort?: number;
+    /**
+     * 是否显示：0-隐藏 1-显示，默认 1
+     */
+    visible?: number;
+    /**
+     * 状态：1-正常 2-禁用，默认 1
+     */
+    status?: number;
+};
+
+/**
+ * 权限信息（目录/菜单/按钮）
+ */
+export type PermissionVo = {
+    /**
+     * 权限ID
+     */
+    permissionId?: number;
+    /**
+     * 父权限ID，0 表示根节点
+     */
+    parentId?: number;
+    /**
+     * 权限名称
+     */
+    permissionName?: string;
+    /**
+     * 类型：1-目录 2-菜单 3-按钮
+     */
+    type?: number;
+    /**
+     * 权限标识，如 system:user:list
+     */
+    perms?: string;
+    /**
+     * 路由地址
+     */
+    path?: string;
+    /**
+     * 前端组件路径
+     */
+    component?: string;
+    /**
+     * 菜单图标
+     */
+    icon?: string;
+    /**
+     * 显示顺序
+     */
+    sort?: number;
+    /**
+     * 是否显示：0-隐藏 1-显示
+     */
+    visible?: number;
+    /**
+     * 状态：1-正常 2-禁用
+     */
+    status?: number;
+    /**
+     * 创建时间
+     */
+    createTime?: string;
+    /**
+     * 更新时间
+     */
+    updateTime?: string;
+    /**
+     * 子权限，树形接口返回
+     */
+    children?: Array<PermissionVo>;
+};
+
+/**
+ * 统一响应结构
+ */
+export type ResultPermissionVo = {
+    /**
+     * 业务状态码，200 表示成功
+     */
+    code?: number;
+    /**
+     * 提示信息
+     */
+    message?: string;
+    data?: PermissionVo;
+};
+
+/**
+ * 新增用户请求
+ */
+export type UserCreateRequest = {
+    /**
+     * 昵称
+     */
+    nickname: string;
+    /**
+     * 邮箱（登录账号）
+     */
+    email: string;
+    /**
+     * 状态：1-正常 2-禁用 3-锁定，默认 1
+     */
+    status?: number;
+    /**
+     * 角色ID列表，不传默认普通用户角色
+     */
+    roleIds?: Array<number>;
+};
+
+/**
+ * 新增角色请求
+ */
+export type RoleCreateRequest = {
+    /**
+     * 角色名称
+     */
+    roleName: string;
+    /**
+     * 角色标识，字母开头，仅含字母、数字、下划线
+     */
+    roleKey: string;
+    /**
+     * 显示顺序，默认 0
+     */
+    sort?: number;
+    /**
+     * 状态：1-正常 2-禁用，默认 1
+     */
+    status?: number;
+    /**
+     * 备注
+     */
+    remark?: string;
+};
+
+/**
+ * 发送注册验证码请求
+ */
+export type SendCodeRequest = {
+    /**
+     * 邮箱
+     */
+    email: string;
+};
+
+/**
+ * 统一响应结构
+ */
+export type ResultString = {
+    /**
+     * 业务状态码，200 表示成功
+     */
+    code?: number;
+    /**
+     * 提示信息
+     */
+    message?: string;
+    /**
+     * 业务数据
+     */
+    data?: string;
+};
+
+/**
+ * 新增权限请求
+ */
+export type PermissionCreateRequest = {
+    /**
+     * 父权限ID，0 或空表示根节点
+     */
+    parentId?: number;
+    /**
+     * 权限名称
+     */
+    permissionName: string;
+    /**
+     * 类型：1-目录 2-菜单 3-按钮
+     */
+    type: number;
+    /**
+     * 权限标识，按钮必填
+     */
+    perms?: string;
+    /**
+     * 路由地址，目录/菜单必填
+     */
+    path?: string;
+    /**
+     * 前端组件路径，菜单必填
+     */
+    component?: string;
+    /**
+     * 菜单图标
+     */
+    icon?: string;
+    /**
+     * 显示顺序，默认 0
+     */
+    sort?: number;
+    /**
+     * 是否显示：0-隐藏 1-显示，默认 1
+     */
+    visible?: number;
+    /**
+     * 状态：1-正常 2-禁用，默认 1
+     */
+    status?: number;
+};
+
+/**
  * 邮箱注册请求
  */
 export type RegisterRequest = {
@@ -53,36 +608,6 @@ export type ResultRegisterResponse = {
      */
     message?: string;
     data?: RegisterResponse;
-};
-
-/**
- * 发送注册验证码请求
- */
-export type SendCodeRequest = {
-    /**
-     * 邮箱
-     */
-    email: string;
-};
-
-/**
- * 统一响应结构
- */
-export type ResultVoid = {
-    /**
-     * 业务状态码，200 表示成功
-     */
-    code?: number;
-    /**
-     * 提示信息
-     */
-    message?: string;
-    /**
-     * 业务数据
-     */
-    data?: {
-        [key: string]: unknown;
-    };
 };
 
 /**
@@ -150,6 +675,30 @@ export type UserInfo = {
      */
     avatar?: string;
     /**
+     * 个人简介
+     */
+    bio?: string;
+    /**
+     * 性别：0-未知 1-男 2-女
+     */
+    gender?: number;
+    /**
+     * 生日
+     */
+    birthday?: string;
+    /**
+     * 个人标签
+     */
+    tags?: Array<string>;
+    /**
+     * 兼容字段：拥有 admin 角色返回 admin，否则返回 user
+     */
+    role?: string;
+    /**
+     * 角色标识列表
+     */
+    roles?: Array<string>;
+    /**
      * 邮箱
      */
     email?: string;
@@ -174,6 +723,220 @@ export type HealthResponse = {
 };
 
 /**
+ * 用户列表查询条件
+ */
+export type UserPageQuery = {
+    /**
+     * 页码，从 1 开始
+     */
+    pageNum?: number;
+    /**
+     * 每页条数，最大 100
+     */
+    pageSize?: number;
+    /**
+     * 昵称，模糊匹配
+     */
+    nickname?: string;
+    /**
+     * 状态：1-正常 2-禁用 3-锁定
+     */
+    status?: number;
+    /**
+     * 用户ID
+     */
+    userId?: number;
+    /**
+     * 创建时间起，格式 yyyy-MM-dd HH:mm:ss
+     */
+    startTime?: string;
+    /**
+     * 创建时间止，格式 yyyy-MM-dd HH:mm:ss
+     */
+    endTime?: string;
+};
+
+/**
+ * 分页结果
+ */
+export type PageResultUserVo = {
+    /**
+     * 当前页
+     */
+    pageNum?: number;
+    /**
+     * 每页条数
+     */
+    pageSize?: number;
+    /**
+     * 总条数
+     */
+    total?: number;
+    /**
+     * 总页数
+     */
+    pages?: number;
+    /**
+     * 数据列表
+     */
+    records?: Array<UserVo>;
+};
+
+/**
+ * 统一响应结构
+ */
+export type ResultPageResultUserVo = {
+    /**
+     * 业务状态码，200 表示成功
+     */
+    code?: number;
+    /**
+     * 提示信息
+     */
+    message?: string;
+    data?: PageResultUserVo;
+};
+
+/**
+ * 角色列表查询条件
+ */
+export type RolePageQuery = {
+    /**
+     * 页码，从 1 开始
+     */
+    pageNum?: number;
+    /**
+     * 每页条数，最大 100
+     */
+    pageSize?: number;
+    /**
+     * 角色名称，模糊匹配
+     */
+    roleName?: string;
+    /**
+     * 角色标识，模糊匹配
+     */
+    roleKey?: string;
+    /**
+     * 状态：1-正常 2-禁用
+     */
+    status?: number;
+};
+
+/**
+ * 分页结果
+ */
+export type PageResultRoleVo = {
+    /**
+     * 当前页
+     */
+    pageNum?: number;
+    /**
+     * 每页条数
+     */
+    pageSize?: number;
+    /**
+     * 总条数
+     */
+    total?: number;
+    /**
+     * 总页数
+     */
+    pages?: number;
+    /**
+     * 数据列表
+     */
+    records?: Array<RoleVo>;
+};
+
+/**
+ * 统一响应结构
+ */
+export type ResultPageResultRoleVo = {
+    /**
+     * 业务状态码，200 表示成功
+     */
+    code?: number;
+    /**
+     * 提示信息
+     */
+    message?: string;
+    data?: PageResultRoleVo;
+};
+
+/**
+ * 统一响应结构
+ */
+export type ResultListString = {
+    /**
+     * 业务状态码，200 表示成功
+     */
+    code?: number;
+    /**
+     * 提示信息
+     */
+    message?: string;
+    /**
+     * 业务数据
+     */
+    data?: Array<string>;
+};
+
+/**
+ * 统一响应结构
+ */
+export type ResultListRoleOptionVo = {
+    /**
+     * 业务状态码，200 表示成功
+     */
+    code?: number;
+    /**
+     * 提示信息
+     */
+    message?: string;
+    /**
+     * 业务数据
+     */
+    data?: Array<RoleOptionVo>;
+};
+
+/**
+ * 角色下拉选项
+ */
+export type RoleOptionVo = {
+    /**
+     * 角色ID
+     */
+    roleId?: number;
+    /**
+     * 角色名称
+     */
+    roleName?: string;
+    /**
+     * 角色标识
+     */
+    roleKey?: string;
+};
+
+/**
+ * 统一响应结构
+ */
+export type ResultListPermissionVo = {
+    /**
+     * 业务状态码，200 表示成功
+     */
+    code?: number;
+    /**
+     * 提示信息
+     */
+    message?: string;
+    /**
+     * 业务数据
+     */
+    data?: Array<PermissionVo>;
+};
+
+/**
  * 统一响应结构
  */
 export type ResultUserInfo = {
@@ -187,6 +950,382 @@ export type ResultUserInfo = {
     message?: string;
     data?: UserInfo;
 };
+
+export type DetailData = {
+    body?: never;
+    path: {
+        userId: number;
+    };
+    query?: never;
+    url: '/api/users/{userId}';
+};
+
+export type DetailResponses = {
+    /**
+     * OK
+     */
+    200: ResultUserVo;
+};
+
+export type DetailResponse = DetailResponses[keyof DetailResponses];
+
+export type UpdateData = {
+    body: UserUpdateRequest;
+    path: {
+        userId: number;
+    };
+    query?: never;
+    url: '/api/users/{userId}';
+};
+
+export type UpdateResponses = {
+    /**
+     * OK
+     */
+    200: ResultUserVo;
+};
+
+export type UpdateResponse = UpdateResponses[keyof UpdateResponses];
+
+export type Detail1Data = {
+    body?: never;
+    path: {
+        roleId: number;
+    };
+    query?: never;
+    url: '/api/roles/{roleId}';
+};
+
+export type Detail1Responses = {
+    /**
+     * OK
+     */
+    200: ResultRoleVo;
+};
+
+export type Detail1Response = Detail1Responses[keyof Detail1Responses];
+
+export type Update1Data = {
+    body: RoleUpdateRequest;
+    path: {
+        roleId: number;
+    };
+    query?: never;
+    url: '/api/roles/{roleId}';
+};
+
+export type Update1Responses = {
+    /**
+     * OK
+     */
+    200: ResultRoleVo;
+};
+
+export type Update1Response = Update1Responses[keyof Update1Responses];
+
+export type PermissionIdsData = {
+    body?: never;
+    path: {
+        roleId: number;
+    };
+    query?: never;
+    url: '/api/roles/{roleId}/permissions';
+};
+
+export type PermissionIdsResponses = {
+    /**
+     * OK
+     */
+    200: ResultListString;
+};
+
+export type PermissionIdsResponse = PermissionIdsResponses[keyof PermissionIdsResponses];
+
+export type AssignPermissionsData = {
+    body: RolePermissionRequest;
+    path: {
+        roleId: number;
+    };
+    query?: never;
+    url: '/api/roles/{roleId}/permissions';
+};
+
+export type AssignPermissionsResponses = {
+    /**
+     * OK
+     */
+    200: ResultVoid;
+};
+
+export type AssignPermissionsResponse = AssignPermissionsResponses[keyof AssignPermissionsResponses];
+
+export type ChangePasswordData = {
+    body: ChangePasswordRequest;
+    path?: never;
+    query?: never;
+    url: '/api/profile/password';
+};
+
+export type ChangePasswordResponses = {
+    /**
+     * OK
+     */
+    200: ResultVoid;
+};
+
+export type ChangePasswordResponse = ChangePasswordResponses[keyof ChangePasswordResponses];
+
+export type UpdateNicknameData = {
+    body: UpdateNicknameRequest;
+    path?: never;
+    query?: never;
+    url: '/api/profile/nickname';
+};
+
+export type UpdateNicknameResponses = {
+    /**
+     * OK
+     */
+    200: ResultVoid;
+};
+
+export type UpdateNicknameResponse = UpdateNicknameResponses[keyof UpdateNicknameResponses];
+
+export type UpdateInfoData = {
+    body: UpdateProfileInfoRequest;
+    path?: never;
+    query?: never;
+    url: '/api/profile/info';
+};
+
+export type UpdateInfoResponses = {
+    /**
+     * OK
+     */
+    200: ResultVoid;
+};
+
+export type UpdateInfoResponse = UpdateInfoResponses[keyof UpdateInfoResponses];
+
+export type ChangeEmailData = {
+    body: ChangeEmailRequest;
+    path?: never;
+    query?: never;
+    url: '/api/profile/email';
+};
+
+export type ChangeEmailResponses = {
+    /**
+     * OK
+     */
+    200: ResultVoid;
+};
+
+export type ChangeEmailResponse = ChangeEmailResponses[keyof ChangeEmailResponses];
+
+export type DeleteData = {
+    body?: never;
+    path: {
+        permissionId: number;
+    };
+    query?: never;
+    url: '/api/permissions/{permissionId}';
+};
+
+export type DeleteResponses = {
+    /**
+     * OK
+     */
+    200: ResultVoid;
+};
+
+export type DeleteResponse = DeleteResponses[keyof DeleteResponses];
+
+export type Detail2Data = {
+    body?: never;
+    path: {
+        permissionId: number;
+    };
+    query?: never;
+    url: '/api/permissions/{permissionId}';
+};
+
+export type Detail2Responses = {
+    /**
+     * OK
+     */
+    200: ResultPermissionVo;
+};
+
+export type Detail2Response = Detail2Responses[keyof Detail2Responses];
+
+export type Update2Data = {
+    body: PermissionUpdateRequest;
+    path: {
+        permissionId: number;
+    };
+    query?: never;
+    url: '/api/permissions/{permissionId}';
+};
+
+export type Update2Responses = {
+    /**
+     * OK
+     */
+    200: ResultPermissionVo;
+};
+
+export type Update2Response = Update2Responses[keyof Update2Responses];
+
+export type BatchDeleteData = {
+    body: Array<number>;
+    path?: never;
+    query?: never;
+    url: '/api/users';
+};
+
+export type BatchDeleteResponses = {
+    /**
+     * OK
+     */
+    200: ResultVoid;
+};
+
+export type BatchDeleteResponse = BatchDeleteResponses[keyof BatchDeleteResponses];
+
+export type PageData = {
+    body?: never;
+    path?: never;
+    query: {
+        query: UserPageQuery;
+    };
+    url: '/api/users';
+};
+
+export type PageResponses = {
+    /**
+     * OK
+     */
+    200: ResultPageResultUserVo;
+};
+
+export type PageResponse = PageResponses[keyof PageResponses];
+
+export type CreateData = {
+    body: UserCreateRequest;
+    path?: never;
+    query?: never;
+    url: '/api/users';
+};
+
+export type CreateResponses = {
+    /**
+     * OK
+     */
+    200: ResultUserVo;
+};
+
+export type CreateResponse = CreateResponses[keyof CreateResponses];
+
+export type BatchDelete1Data = {
+    body: Array<number>;
+    path?: never;
+    query?: never;
+    url: '/api/roles';
+};
+
+export type BatchDelete1Responses = {
+    /**
+     * OK
+     */
+    200: ResultVoid;
+};
+
+export type BatchDelete1Response = BatchDelete1Responses[keyof BatchDelete1Responses];
+
+export type Page1Data = {
+    body?: never;
+    path?: never;
+    query: {
+        query: RolePageQuery;
+    };
+    url: '/api/roles';
+};
+
+export type Page1Responses = {
+    /**
+     * OK
+     */
+    200: ResultPageResultRoleVo;
+};
+
+export type Page1Response = Page1Responses[keyof Page1Responses];
+
+export type Create1Data = {
+    body: RoleCreateRequest;
+    path?: never;
+    query?: never;
+    url: '/api/roles';
+};
+
+export type Create1Responses = {
+    /**
+     * OK
+     */
+    200: ResultRoleVo;
+};
+
+export type Create1Response = Create1Responses[keyof Create1Responses];
+
+export type SendChangeEmailCodeData = {
+    body: SendCodeRequest;
+    path?: never;
+    query?: never;
+    url: '/api/profile/email/code';
+};
+
+export type SendChangeEmailCodeResponses = {
+    /**
+     * OK
+     */
+    200: ResultVoid;
+};
+
+export type SendChangeEmailCodeResponse = SendChangeEmailCodeResponses[keyof SendChangeEmailCodeResponses];
+
+export type UploadAvatarData = {
+    body?: {
+        file?: Blob | File;
+    };
+    path?: never;
+    query?: never;
+    url: '/api/profile/avatar';
+};
+
+export type UploadAvatarResponses = {
+    /**
+     * OK
+     */
+    200: ResultString;
+};
+
+export type UploadAvatarResponse = UploadAvatarResponses[keyof UploadAvatarResponses];
+
+export type Create2Data = {
+    body: PermissionCreateRequest;
+    path?: never;
+    query?: never;
+    url: '/api/permissions';
+};
+
+export type Create2Responses = {
+    /**
+     * OK
+     */
+    200: ResultPermissionVo;
+};
+
+export type Create2Response = Create2Responses[keyof Create2Responses];
 
 export type RegisterData = {
     body: RegisterRequest;
@@ -267,6 +1406,70 @@ export type HealthResponses = {
 };
 
 export type HealthResponse2 = HealthResponses[keyof HealthResponses];
+
+export type OptionsData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/roles/options';
+};
+
+export type OptionsResponses = {
+    /**
+     * OK
+     */
+    200: ResultListRoleOptionVo;
+};
+
+export type OptionsResponse = OptionsResponses[keyof OptionsResponses];
+
+export type TreeData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/permissions/tree';
+};
+
+export type TreeResponses = {
+    /**
+     * OK
+     */
+    200: ResultListPermissionVo;
+};
+
+export type TreeResponse = TreeResponses[keyof TreeResponses];
+
+export type PermissionsData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/auth/permissions';
+};
+
+export type PermissionsResponses = {
+    /**
+     * OK
+     */
+    200: ResultListString;
+};
+
+export type PermissionsResponse = PermissionsResponses[keyof PermissionsResponses];
+
+export type MenusData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/auth/menus';
+};
+
+export type MenusResponses = {
+    /**
+     * OK
+     */
+    200: ResultListPermissionVo;
+};
+
+export type MenusResponse = MenusResponses[keyof MenusResponses];
 
 export type MeData = {
     body?: never;

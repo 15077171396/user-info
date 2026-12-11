@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import type { Component } from 'vue'
 import {
   ArrowDown,
   Bell,
@@ -8,34 +7,94 @@ import {
   FullScreen,
   HomeFilled,
   Search,
-  Setting,
   SwitchButton,
   User,
   UserFilled,
 } from '@element-plus/icons-vue'
+import SidebarMenuItem from './components/SidebarMenuItem.vue'
 import TagsView from './components/TagsView.vue'
 import { useUserStore } from '../stores/user'
+import type { SidebarMenu } from '../utils/menu'
+import { toSidebarMenus } from '../utils/menu'
 
-interface MenuItem {
-  path: string
-  title: string
-  icon: Component
-  children?: MenuItem[]
-}
-
-const menuItems: MenuItem[] = [
-  { path: '/', title: '首页', icon: HomeFilled },
+/** 菜单未配置时的静态兜底，仅管理员可见 */
+const staticMenuItems: SidebarMenu[] = [
+  { key: '/', path: '/', title: '首页', icon: 'HomeFilled' },
   {
+    key: '/system',
     path: '/system',
     title: '系统管理',
-    icon: Setting,
-    children: [{ path: '/system/user', title: '用户管理', icon: User }],
+    icon: 'Setting',
+    children: [
+      { key: '/system/user', path: '/system/user', title: '用户管理', icon: 'User' },
+      { key: '/system/role', path: '/system/role', title: '角色管理', icon: 'UserFilled' },
+      {
+        key: '/system/permission',
+        path: '/system/permission',
+        title: '权限管理',
+        icon: 'Key',
+      },
+    ],
   },
 ]
 
 const route = useRoute()
 const router = useRouter()
 const userStore = useUserStore()
+
+const [homeMenuItem, systemMenuItem] = staticMenuItems
+
+function withHome(items: SidebarMenu[]): SidebarMenu[] {
+  return items.some(item => item.path === '/') ? items : [homeMenuItem, ...items]
+}
+
+function collectPaths(items: SidebarMenu[], paths = new Set<string>()): Set<string> {
+  for (const item of items) {
+    paths.add(item.path)
+    if (item.children?.length) {
+      collectPaths(item.children, paths)
+    }
+  }
+  return paths
+}
+
+/**
+ * 管理员补全未配置的后台管理入口：
+ * 菜单只配置了一部分时，仍可进入角色/权限管理继续初始化。
+ */
+function mergeAdminFallback(items: SidebarMenu[]): SidebarMenu[] {
+  const result = withHome(items)
+  const fallbackChildren = systemMenuItem.children ?? []
+  const systemMenu = result.find(item => item.path === '/system')
+
+  if (systemMenu) {
+    const children = systemMenu.children ? [...systemMenu.children] : []
+    for (const child of fallbackChildren) {
+      if (!children.some(item => item.path === child.path)) {
+        children.push(child)
+      }
+    }
+    systemMenu.children = children
+    return result
+  }
+
+  const existingPaths = collectPaths(result)
+  const missing = fallbackChildren.filter(child => !existingPaths.has(child.path))
+  if (missing.length) {
+    result.push({ ...systemMenuItem, children: missing })
+  }
+  return result
+}
+
+const menuItems = computed<SidebarMenu[]>(() => {
+  if (!userStore.menus.length) {
+    return userStore.isAdmin ? staticMenuItems : [homeMenuItem]
+  }
+
+  const items = toSidebarMenus(userStore.menus)
+  return userStore.isAdmin ? mergeAdminFallback(items) : withHome(items)
+})
+
 const isCollapse = ref(false)
 const isFullscreen = ref(false)
 
@@ -60,18 +119,11 @@ function toggleFullscreen() {
 onMounted(() => document.addEventListener('fullscreenchange', syncFullscreen))
 onUnmounted(() => document.removeEventListener('fullscreenchange', syncFullscreen))
 
-onMounted(async () => {
-  if (!userStore.token) return
-
-  try {
-    await userStore.fetchCurrentUser()
-  } catch {
-    userStore.clear()
-    await router.replace('/login')
-  }
-})
-
 async function handleCommand(command: string | number | object) {
+  if (command === 'profile') {
+    await router.push('/profile')
+    return
+  }
   if (command !== 'logout') return
 
   await userStore.logout()
@@ -119,26 +171,7 @@ async function handleCommand(command: string | number | object) {
             --el-menu-item-font-size: 14px;
           "
         >
-          <template v-for="item in menuItems" :key="item.path">
-            <el-sub-menu v-if="item.children?.length" :index="item.path">
-              <template #title>
-                <el-icon><component :is="item.icon" /></el-icon>
-                <span>{{ item.title }}</span>
-              </template>
-              <el-menu-item
-                v-for="child in item.children"
-                :key="child.path"
-                :index="child.path"
-              >
-                <el-icon><component :is="child.icon" /></el-icon>
-                <template #title>{{ child.title }}</template>
-              </el-menu-item>
-            </el-sub-menu>
-            <el-menu-item v-else :index="item.path">
-              <el-icon><component :is="item.icon" /></el-icon>
-              <template #title>{{ item.title }}</template>
-            </el-menu-item>
-          </template>
+          <SidebarMenuItem v-for="item in menuItems" :key="item.key" :item="item" />
         </el-menu>
       </el-scrollbar>
     </aside>
@@ -196,17 +229,30 @@ async function handleCommand(command: string | number | object) {
             >
               <el-avatar
                 :size="30"
+                :src="userStore.user?.avatar || undefined"
                 :icon="UserFilled"
                 style="--el-avatar-bg-color: #00b96b"
               />
               <span class="max-w-[120px] truncate text-[13px] text-[#303133]">
                 {{ userStore.nickname }}
               </span>
+              <el-tag
+                size="small"
+                round
+                effect="plain"
+                :type="userStore.isAdmin ? 'success' : 'info'"
+                class="hidden md:inline-flex"
+              >
+                {{ userStore.roleLabel }}
+              </el-tag>
               <el-icon :size="12" class="text-[#909399]"><ArrowDown /></el-icon>
             </div>
             <template #dropdown>
               <el-dropdown-menu>
-                <el-dropdown-item command="logout" :icon="SwitchButton">
+                <el-dropdown-item command="profile" :icon="User">
+                  个人中心
+                </el-dropdown-item>
+                <el-dropdown-item command="logout" :icon="SwitchButton" divided>
                   退出登录
                 </el-dropdown-item>
               </el-dropdown-menu>

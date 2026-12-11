@@ -10,6 +10,7 @@ import {
   User,
   View,
 } from '@element-plus/icons-vue'
+import { useUserStore } from '../stores/user'
 
 interface StatCard {
   label: string
@@ -35,6 +36,7 @@ interface ActivityItem {
 }
 
 const router = useRouter()
+const userStore = useUserStore()
 
 const stats: StatCard[] = [
   {
@@ -71,7 +73,7 @@ const stats: StatCard[] = [
   },
 ]
 
-const quickLinks: QuickLink[] = [
+const allQuickLinks: QuickLink[] = [
   {
     title: '用户管理',
     desc: '查看和维护用户信息',
@@ -94,6 +96,12 @@ const quickLinks: QuickLink[] = [
     iconClass: 'bg-[#fff4e6] text-[#fa8c16]',
   },
 ]
+
+const quickLinks = computed(() =>
+  userStore.isAdmin
+    ? allQuickLinks
+    : allQuickLinks.filter(link => link.path !== '/system/user'),
+)
 
 const activities: ActivityItem[] = [
   { title: '新用户 qa.userinfo 注册成功', time: '10 分钟前', dotClass: 'bg-[#00b96b]' },
@@ -130,7 +138,19 @@ const today = new Intl.DateTimeFormat('zh-CN', { dateStyle: 'full' }).format(new
       </div>
 
       <div class="relative z-10 max-w-xl">
-        <p class="text-[13px] font-medium text-[#00a35e]">{{ greeting }}，管理员</p>
+        <div class="flex flex-wrap items-center gap-2">
+          <p class="text-[13px] font-medium text-[#00a35e]">
+            {{ greeting }}，{{ userStore.nickname }}
+          </p>
+          <el-tag
+            size="small"
+            round
+            effect="plain"
+            :type="userStore.isAdmin ? 'success' : 'info'"
+          >
+            {{ userStore.roleLabel }}
+          </el-tag>
+        </div>
         <h1 class="mt-2 text-[28px] font-bold leading-tight text-[#1f2d3d]">
           欢迎使用用户信息管理平台
         </h1>
@@ -138,8 +158,17 @@ const today = new Intl.DateTimeFormat('zh-CN', { dateStyle: 'full' }).format(new
           今天也是高效管理用户与系统配置的一天，祝您工作顺利。
         </p>
         <div class="mt-6 flex flex-wrap items-center gap-3">
-          <el-button type="primary" round @click="router.push('/system/user')">
+          <el-button
+            v-if="userStore.isAdmin"
+            type="primary"
+            round
+            @click="router.push('/system/user')"
+          >
             进入用户管理
+            <el-icon class="ml-1"><ArrowRight /></el-icon>
+          </el-button>
+          <el-button v-else type="primary" round @click="router.push('/profile')">
+            完善个人资料
             <el-icon class="ml-1"><ArrowRight /></el-icon>
           </el-button>
           <span class="text-xs text-[#909399]">{{ today }}</span>

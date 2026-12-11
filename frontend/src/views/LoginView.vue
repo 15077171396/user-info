@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import type { FormInstance, FormRules } from 'element-plus'
 import AuthLayout from '../layouts/AuthLayout.vue'
-import type { LoginRequest } from '../api'
+import type { LoginRequest } from '../api/auth'
 import { useUserStore } from '../stores/user'
 
 const router = useRouter()
+const route = useRoute()
 const userStore = useUserStore()
 
 const formRef = ref<FormInstance>()
@@ -31,7 +32,12 @@ async function handleSubmit() {
   try {
     await userStore.login(form)
     ElMessage.success('登录成功')
-    await router.push('/')
+    const redirect = route.query.redirect
+    const target =
+      typeof redirect === 'string' && redirect.startsWith('/') && !redirect.startsWith('//')
+        ? redirect
+        : '/'
+    await router.replace(target)
   } catch (error) {
     ElMessage.error(error instanceof Error ? error.message : '登录失败，请稍后重试')
   } finally {

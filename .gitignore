@@ -1,0 +1,5 @@
+# 工具本地状态
+.workbuddy/
+
+# 教程生成产物（可由 chapters + scripts 重新生成）
+tutorial/build/

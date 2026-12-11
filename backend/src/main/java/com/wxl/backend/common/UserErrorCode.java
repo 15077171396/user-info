@@ -5,7 +5,8 @@ package com.wxl.backend.common;
  */
 public enum UserErrorCode implements ErrorCode {
 
-    USER_NOT_FOUND(2001, "用户不存在");
+    USER_NOT_FOUND(2001, "用户不存在"),
+    LAST_ADMIN_PROTECTED(2002, "系统至少需要保留一个可用的管理员");
 
     private final int code;
     private final String message;

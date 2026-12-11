@@ -1,5 +1,7 @@
 package com.wxl.backend.dto;
 
+import java.util.List;
+
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.Max;
@@ -23,5 +25,8 @@ public record UserCreateRequest(
         @Schema(description = "状态：1-正常 2-禁用 3-锁定，默认 1", example = "1")
         @Min(value = 1, message = "状态只能为 1、2、3")
         @Max(value = 3, message = "状态只能为 1、2、3")
-        Integer status) {
+        Integer status,
+
+        @Schema(description = "角色ID列表，不传默认普通用户角色")
+        List<Long> roleIds) {
 }

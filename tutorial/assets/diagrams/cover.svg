@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="820" viewBox="0 0 1400 820">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f172a"/><stop offset="1" stop-color="#1e3a8a"/></linearGradient>
+    <linearGradient id="line" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#22c55e"/></linearGradient>
+    <style>
+      .title{font:700 66px 'Microsoft YaHei',sans-serif;fill:#fff}.sub{font:30px 'Microsoft YaHei',sans-serif;fill:#bfdbfe}.tag{font:22px 'Microsoft YaHei',sans-serif;fill:#e2e8f0}.small{font:18px 'Microsoft YaHei',sans-serif;fill:#94a3b8}
+    </style>
+  </defs>
+  <rect width="1400" height="820" fill="url(#bg)"/>
+  <circle cx="1180" cy="120" r="260" fill="#1d4ed8" opacity=".18"/>
+  <circle cx="120" cy="720" r="300" fill="#0ea5e9" opacity=".12"/>
+  <text x="700" y="250" text-anchor="middle" class="title">手把手带你从 0 到 1</text>
+  <text x="700" y="340" text-anchor="middle" class="title">写一个企业级用户管理系统</text>
+  <rect x="420" y="390" width="560" height="5" rx="2" fill="url(#line)"/>
+  <text x="700" y="465" text-anchor="middle" class="sub">Spring Boot 4 + Vue 3 全栈实战 · 2026 版</text>
+  <g text-anchor="middle">
+    <rect x="170" y="550" width="230" height="64" rx="32" fill="#1e293b" stroke="#475569"/><text x="285" y="590" class="tag">Java 21</text>
+    <rect x="425" y="550" width="230" height="64" rx="32" fill="#1e293b" stroke="#475569"/><text x="540" y="590" class="tag">Spring Boot 4</text>
+    <rect x="680" y="550" width="230" height="64" rx="32" fill="#1e293b" stroke="#475569"/><text x="795" y="590" class="tag">Sa-Token</text>
+    <rect x="935" y="550" width="230" height="64" rx="32" fill="#1e293b" stroke="#475569"/><text x="1050" y="590" class="tag">MySQL + Redis</text>
+  </g>
+  <text x="700" y="690" text-anchor="middle" class="tag">需求分析 → 数据库 → 后端接口 → 前端页面 → 测试 → 部署</text>
+  <text x="700" y="750" text-anchor="middle" class="small">零基础友好 · 配图完整 · 提示词可复制 · 踩坑与解决方案</text>
+</svg>

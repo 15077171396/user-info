@@ -2,7 +2,7 @@
 
 import type { Client, ClientMeta, Options as Options2, RequestResult, TDataShape } from './client';
 import { client } from './client.gen';
-import type { HealthData, HealthResponses, LoginData, LoginResponses, LogoutData, LogoutResponses, MeData, MeResponses, RegisterData, RegisterResponses, SendRegisterCodeData, SendRegisterCodeResponses } from './types.gen';
+import type { AssignPermissionsData, AssignPermissionsResponses, BatchDelete1Data, BatchDelete1Responses, BatchDeleteData, BatchDeleteResponses, ChangeEmailData, ChangeEmailResponses, ChangePasswordData, ChangePasswordResponses, Create1Data, Create1Responses, Create2Data, Create2Responses, CreateData, CreateResponses, DeleteData, DeleteResponses, Detail1Data, Detail1Responses, Detail2Data, Detail2Responses, DetailData, DetailResponses, HealthData, HealthResponses, LoginData, LoginResponses, LogoutData, LogoutResponses, MeData, MenusData, MenusResponses, MeResponses, OptionsData, OptionsResponses, Page1Data, Page1Responses, PageData, PageResponses, PermissionIdsData, PermissionIdsResponses, PermissionsData, PermissionsResponses, RegisterData, RegisterResponses, SendChangeEmailCodeData, SendChangeEmailCodeResponses, SendRegisterCodeData, SendRegisterCodeResponses, TreeData, TreeResponses, Update1Data, Update1Responses, Update2Data, Update2Responses, UpdateData, UpdateInfoData, UpdateInfoResponses, UpdateNicknameData, UpdateNicknameResponses, UpdateResponses, UploadAvatarData, UploadAvatarResponses } from './types.gen';
 
 export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends boolean = boolean, TResponse = unknown> = Options2<TData, ThrowOnError, TResponse> & {
     /**
@@ -17,6 +17,257 @@ export type Options<TData extends TDataShape = TDataShape, ThrowOnError extends 
      */
     meta?: keyof ClientMeta extends never ? Record<string, unknown> : ClientMeta;
 };
+
+/**
+ * 查看用户详情
+ *
+ * 邮箱脱敏，不返回密码
+ */
+export const detail = <ThrowOnError extends boolean = false>(options: Options<DetailData, ThrowOnError>): RequestResult<DetailResponses, unknown, ThrowOnError> => (options.client ?? client).get<DetailResponses, unknown, ThrowOnError>({ url: '/api/users/{userId}', ...options });
+
+/**
+ * 编辑用户
+ *
+ * 仅可修改昵称、头像、状态
+ */
+export const update = <ThrowOnError extends boolean = false>(options: Options<UpdateData, ThrowOnError>): RequestResult<UpdateResponses, unknown, ThrowOnError> => (options.client ?? client).put<UpdateResponses, unknown, ThrowOnError>({
+    url: '/api/users/{userId}',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * 角色详情
+ */
+export const detail1 = <ThrowOnError extends boolean = false>(options: Options<Detail1Data, ThrowOnError>): RequestResult<Detail1Responses, unknown, ThrowOnError> => (options.client ?? client).get<Detail1Responses, unknown, ThrowOnError>({ url: '/api/roles/{roleId}', ...options });
+
+/**
+ * 编辑角色
+ *
+ * 内置 admin 角色的标识不可修改
+ */
+export const update1 = <ThrowOnError extends boolean = false>(options: Options<Update1Data, ThrowOnError>): RequestResult<Update1Responses, unknown, ThrowOnError> => (options.client ?? client).put<Update1Responses, unknown, ThrowOnError>({
+    url: '/api/roles/{roleId}',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * 查询角色已分配的权限ID
+ */
+export const permissionIds = <ThrowOnError extends boolean = false>(options: Options<PermissionIdsData, ThrowOnError>): RequestResult<PermissionIdsResponses, unknown, ThrowOnError> => (options.client ?? client).get<PermissionIdsResponses, unknown, ThrowOnError>({ url: '/api/roles/{roleId}/permissions', ...options });
+
+/**
+ * 分配角色权限
+ *
+ * 全量覆盖，传空数组表示清空
+ */
+export const assignPermissions = <ThrowOnError extends boolean = false>(options: Options<AssignPermissionsData, ThrowOnError>): RequestResult<AssignPermissionsResponses, unknown, ThrowOnError> => (options.client ?? client).put<AssignPermissionsResponses, unknown, ThrowOnError>({
+    url: '/api/roles/{roleId}/permissions',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * 修改密码
+ *
+ * 成功后该账号所有端下线，需重新登录
+ */
+export const changePassword = <ThrowOnError extends boolean = false>(options: Options<ChangePasswordData, ThrowOnError>): RequestResult<ChangePasswordResponses, unknown, ThrowOnError> => (options.client ?? client).put<ChangePasswordResponses, unknown, ThrowOnError>({
+    url: '/api/profile/password',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * 编辑昵称
+ */
+export const updateNickname = <ThrowOnError extends boolean = false>(options: Options<UpdateNicknameData, ThrowOnError>): RequestResult<UpdateNicknameResponses, unknown, ThrowOnError> => (options.client ?? client).put<UpdateNicknameResponses, unknown, ThrowOnError>({
+    url: '/api/profile/nickname',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * 编辑个人资料
+ *
+ * 简介、性别、生日、标签；角色不可自行修改
+ */
+export const updateInfo = <ThrowOnError extends boolean = false>(options: Options<UpdateInfoData, ThrowOnError>): RequestResult<UpdateInfoResponses, unknown, ThrowOnError> => (options.client ?? client).put<UpdateInfoResponses, unknown, ThrowOnError>({
+    url: '/api/profile/info',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * 更换邮箱
+ *
+ * 校验新邮箱验证码后更新登录邮箱
+ */
+export const changeEmail = <ThrowOnError extends boolean = false>(options: Options<ChangeEmailData, ThrowOnError>): RequestResult<ChangeEmailResponses, unknown, ThrowOnError> => (options.client ?? client).put<ChangeEmailResponses, unknown, ThrowOnError>({
+    url: '/api/profile/email',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * 删除权限
+ *
+ * 存在子权限时不可删除，删除时同步清理角色权限关联
+ */
+export const delete_ = <ThrowOnError extends boolean = false>(options: Options<DeleteData, ThrowOnError>): RequestResult<DeleteResponses, unknown, ThrowOnError> => (options.client ?? client).delete<DeleteResponses, unknown, ThrowOnError>({ url: '/api/permissions/{permissionId}', ...options });
+
+/**
+ * 权限详情
+ */
+export const detail2 = <ThrowOnError extends boolean = false>(options: Options<Detail2Data, ThrowOnError>): RequestResult<Detail2Responses, unknown, ThrowOnError> => (options.client ?? client).get<Detail2Responses, unknown, ThrowOnError>({ url: '/api/permissions/{permissionId}', ...options });
+
+/**
+ * 编辑权限
+ *
+ * 父节点不能是按钮，不能挂到自身或子孙节点下
+ */
+export const update2 = <ThrowOnError extends boolean = false>(options: Options<Update2Data, ThrowOnError>): RequestResult<Update2Responses, unknown, ThrowOnError> => (options.client ?? client).put<Update2Responses, unknown, ThrowOnError>({
+    url: '/api/permissions/{permissionId}',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * 批量删除用户
+ *
+ * 逻辑删除，请求体为用户ID数组
+ */
+export const batchDelete = <ThrowOnError extends boolean = false>(options: Options<BatchDeleteData, ThrowOnError>): RequestResult<BatchDeleteResponses, unknown, ThrowOnError> => (options.client ?? client).delete<BatchDeleteResponses, unknown, ThrowOnError>({
+    url: '/api/users',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * 分页查询用户列表
+ *
+ * 支持昵称模糊、状态、创建时间区间、用户ID 过滤；邮箱脱敏
+ */
+export const page = <ThrowOnError extends boolean = false>(options: Options<PageData, ThrowOnError>): RequestResult<PageResponses, unknown, ThrowOnError> => (options.client ?? client).get<PageResponses, unknown, ThrowOnError>({ url: '/api/users', ...options });
+
+/**
+ * 新增用户
+ *
+ * 默认密码 abc123456，邮箱直接标记为已验证
+ */
+export const create = <ThrowOnError extends boolean = false>(options: Options<CreateData, ThrowOnError>): RequestResult<CreateResponses, unknown, ThrowOnError> => (options.client ?? client).post<CreateResponses, unknown, ThrowOnError>({
+    url: '/api/users',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * 批量删除角色
+ *
+ * 请求体为角色ID数组；已分配给用户的角色不可删除
+ */
+export const batchDelete1 = <ThrowOnError extends boolean = false>(options: Options<BatchDelete1Data, ThrowOnError>): RequestResult<BatchDelete1Responses, unknown, ThrowOnError> => (options.client ?? client).delete<BatchDelete1Responses, unknown, ThrowOnError>({
+    url: '/api/roles',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * 分页查询角色
+ *
+ * 支持角色名称、角色标识模糊匹配与状态过滤
+ */
+export const page1 = <ThrowOnError extends boolean = false>(options: Options<Page1Data, ThrowOnError>): RequestResult<Page1Responses, unknown, ThrowOnError> => (options.client ?? client).get<Page1Responses, unknown, ThrowOnError>({ url: '/api/roles', ...options });
+
+/**
+ * 新增角色
+ *
+ * 角色标识唯一，内置 admin 角色不可重复创建
+ */
+export const create1 = <ThrowOnError extends boolean = false>(options: Options<Create1Data, ThrowOnError>): RequestResult<Create1Responses, unknown, ThrowOnError> => (options.client ?? client).post<Create1Responses, unknown, ThrowOnError>({
+    url: '/api/roles',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * 发送更换邮箱验证码
+ *
+ * 验证码发送到新邮箱，同邮箱 60 秒限发
+ */
+export const sendChangeEmailCode = <ThrowOnError extends boolean = false>(options: Options<SendChangeEmailCodeData, ThrowOnError>): RequestResult<SendChangeEmailCodeResponses, unknown, ThrowOnError> => (options.client ?? client).post<SendChangeEmailCodeResponses, unknown, ThrowOnError>({
+    url: '/api/profile/email/code',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
+
+/**
+ * 上传头像
+ *
+ * multipart 字段名 file，支持 jpg/jpeg/png/gif/webp，最大 2MB
+ */
+export const uploadAvatar = <ThrowOnError extends boolean = false>(options?: Options<UploadAvatarData, ThrowOnError>): RequestResult<UploadAvatarResponses, unknown, ThrowOnError> => (options?.client ?? client).post<UploadAvatarResponses, unknown, ThrowOnError>({
+    url: '/api/profile/avatar',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options?.headers
+    }
+});
+
+/**
+ * 新增权限
+ *
+ * 目录需路由地址；菜单需路由地址和组件路径；按钮需权限标识
+ */
+export const create2 = <ThrowOnError extends boolean = false>(options: Options<Create2Data, ThrowOnError>): RequestResult<Create2Responses, unknown, ThrowOnError> => (options.client ?? client).post<Create2Responses, unknown, ThrowOnError>({
+    url: '/api/permissions',
+    ...options,
+    headers: {
+        'Content-Type': 'application/json',
+        ...options.headers
+    }
+});
 
 /**
  * 邮箱注册
@@ -73,6 +324,34 @@ export const login = <ThrowOnError extends boolean = false>(options: Options<Log
  * 返回服务运行状态与应用名
  */
 export const health = <ThrowOnError extends boolean = false>(options?: Options<HealthData, ThrowOnError>): RequestResult<HealthResponses, unknown, ThrowOnError> => (options?.client ?? client).get<HealthResponses, unknown, ThrowOnError>({ url: '/health', ...options });
+
+/**
+ * 角色下拉选项
+ *
+ * 仅返回启用状态的角色，按显示顺序排列
+ */
+export const options = <ThrowOnError extends boolean = false>(options?: Options<OptionsData, ThrowOnError>): RequestResult<OptionsResponses, unknown, ThrowOnError> => (options?.client ?? client).get<OptionsResponses, unknown, ThrowOnError>({ url: '/api/roles/options', ...options });
+
+/**
+ * 权限树
+ *
+ * 返回全部目录、菜单、按钮，按显示顺序排列
+ */
+export const tree = <ThrowOnError extends boolean = false>(options?: Options<TreeData, ThrowOnError>): RequestResult<TreeResponses, unknown, ThrowOnError> => (options?.client ?? client).get<TreeResponses, unknown, ThrowOnError>({ url: '/api/permissions/tree', ...options });
+
+/**
+ * 当前用户权限标识
+ *
+ * 返回当前用户拥有的 perms 列表；admin 角色拥有全部权限
+ */
+export const permissions = <ThrowOnError extends boolean = false>(options?: Options<PermissionsData, ThrowOnError>): RequestResult<PermissionsResponses, unknown, ThrowOnError> => (options?.client ?? client).get<PermissionsResponses, unknown, ThrowOnError>({ url: '/api/auth/permissions', ...options });
+
+/**
+ * 当前用户菜单树
+ *
+ * 返回目录和菜单，用于前端动态路由；按钮不在其中
+ */
+export const menus = <ThrowOnError extends boolean = false>(options?: Options<MenusData, ThrowOnError>): RequestResult<MenusResponses, unknown, ThrowOnError> => (options?.client ?? client).get<MenusResponses, unknown, ThrowOnError>({ url: '/api/auth/menus', ...options });
 
 /**
  * 当前登录用户

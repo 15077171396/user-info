@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#475569"/></marker>
+    <style>
+      .title{font:700 30px 'Microsoft YaHei',sans-serif;fill:#0f172a}.label{font:700 22px 'Microsoft YaHei',sans-serif;fill:#0f172a}.text{font:18px 'Microsoft YaHei',sans-serif;fill:#334155}
+      .box{fill:#fff;stroke:#94a3b8;stroke-width:2;rx:14}.blue{fill:#eff6ff;stroke:#3b82f6}.green{fill:#f0fdf4;stroke:#22c55e}.amber{fill:#fffbeb;stroke:#f59e0b}.purple{fill:#faf5ff;stroke:#a855f7}.line{stroke:#475569;stroke-width:2;fill:none;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <text x="600" y="50" text-anchor="middle" class="title">生产部署拓扑</text>
+  <rect x="470" y="90" width="260" height="80" class="box blue"/>
+  <text x="600" y="125" text-anchor="middle" class="label">用户浏览器</text>
+  <text x="600" y="152" text-anchor="middle" class="text">HTTPS</text>
+  <path d="M600 170 V220" class="line"/>
+  <rect x="410" y="220" width="380" height="100" class="box green"/>
+  <text x="600" y="255" text-anchor="middle" class="label">Nginx</text>
+  <text x="600" y="285" text-anchor="middle" class="text">前端静态文件 + 反向代理 + HTTPS</text>
+  <text x="600" y="310" text-anchor="middle" class="text">/api 与 /files 转发到后端</text>
+  <path d="M600 320 V380" class="line"/>
+  <rect x="410" y="380" width="380" height="100" class="box amber"/>
+  <text x="600" y="415" text-anchor="middle" class="label">Spring Boot</text>
+  <text x="600" y="445" text-anchor="middle" class="text">jar 包 + 环境变量 + 健康检查</text>
+  <text x="600" y="470" text-anchor="middle" class="text">日志持久化 + 优雅停机</text>
+  <path d="M410 430 H250 V540" class="line"/>
+  <path d="M790 430 H950 V540" class="line"/>
+  <path d="M600 480 V540" class="line"/>
+  <rect x="90" y="540" width="320" height="100" class="box purple"/>
+  <text x="250" y="575" text-anchor="middle" class="label">MySQL</text>
+  <text x="250" y="605" text-anchor="middle" class="text">数据卷 + 自动备份</text>
+  <text x="250" y="630" text-anchor="middle" class="text">生产账号最小权限</text>
+  <rect x="440" y="540" width="320" height="100" class="box purple"/>
+  <text x="600" y="575" text-anchor="middle" class="label">Redis</text>
+  <text x="600" y="605" text-anchor="middle" class="text">密码 + 持久化策略</text>
+  <text x="600" y="630" text-anchor="middle" class="text">登录态与验证码</text>
+  <rect x="790" y="540" width="320" height="100" class="box purple"/>
+  <text x="950" y="575" text-anchor="middle" class="label">头像文件</text>
+  <text x="950" y="605" text-anchor="middle" class="text">本地数据卷或对象存储</text>
+  <text x="950" y="630" text-anchor="middle" class="text">权限与访问策略</text>
+  <text x="600" y="700" text-anchor="middle" class="text">部署前检查：密钥不落地、SQL 可回滚、日志可查、健康检查可区分存活与就绪。</text>
+</svg>

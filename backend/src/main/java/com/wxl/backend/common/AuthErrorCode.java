@@ -14,7 +14,9 @@ public enum AuthErrorCode implements ErrorCode {
     LOGIN_FAILED(1007, "邮箱或密码错误"),
     ACCOUNT_DISABLED(1008, "账号已被禁用"),
     ACCOUNT_LOCKED(1009, "账号已被锁定，请稍后再试"),
-    EMAIL_NOT_VERIFIED(1010, "邮箱尚未验证");
+    EMAIL_NOT_VERIFIED(1010, "邮箱尚未验证"),
+    PASSWORD_INCORRECT(1011, "原密码错误"),
+    PASSWORD_NOT_MATCH(1012, "两次输入的密码不一致");
 
     private final int code;
     private final String message;

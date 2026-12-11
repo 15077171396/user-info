@@ -18,11 +18,19 @@ public class MybatisMetaObjectHandler implements MetaObjectHandler {
         LocalDateTime now = LocalDateTime.now();
         strictInsertFill(metaObject, "createdAt", LocalDateTime.class, now);
         strictInsertFill(metaObject, "updatedAt", LocalDateTime.class, now);
+        strictInsertFill(metaObject, "createTime", LocalDateTime.class, now);
+        strictInsertFill(metaObject, "updateTime", LocalDateTime.class, now);
     }
 
     @Override
     public void updateFill(MetaObject metaObject) {
-        // 更新时总是刷新，覆盖实体里可能已存在的旧值
-        setFieldValByName("updatedAt", LocalDateTime.now(), metaObject);
+        // 更新时总是刷新，覆盖实体里可能已存在的旧值；不存在对应字段的实体跳过
+        LocalDateTime now = LocalDateTime.now();
+        if (metaObject.hasSetter("updatedAt")) {
+            setFieldValByName("updatedAt", now, metaObject);
+        }
+        if (metaObject.hasSetter("updateTime")) {
+            setFieldValByName("updateTime", now, metaObject);
+        }
     }
 }

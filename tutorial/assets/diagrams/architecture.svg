@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#475569"/></marker>
+    <style>
+      .title{font:700 30px 'Microsoft YaHei',sans-serif;fill:#0f172a}
+      .label{font:700 22px 'Microsoft YaHei',sans-serif;fill:#0f172a}
+      .text{font:18px 'Microsoft YaHei',sans-serif;fill:#334155}
+      .box{fill:#fff;stroke:#94a3b8;stroke-width:2;rx:16}
+      .blue{fill:#eff6ff;stroke:#3b82f6}.green{fill:#f0fdf4;stroke:#22c55e}.amber{fill:#fffbeb;stroke:#f59e0b}.purple{fill:#faf5ff;stroke:#a855f7}
+      .line{stroke:#475569;stroke-width:2;fill:none;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <text x="600" y="50" text-anchor="middle" class="title">用户管理系统整体架构</text>
+  <rect x="80" y="110" width="250" height="150" class="box blue"/>
+  <text x="205" y="155" text-anchor="middle" class="label">浏览器前端</text>
+  <text x="205" y="195" text-anchor="middle" class="text">Vue 3 + TypeScript</text>
+  <text x="205" y="225" text-anchor="middle" class="text">Router / Pinia / Element Plus</text>
+  <rect x="475" y="110" width="250" height="150" class="box green"/>
+  <text x="600" y="155" text-anchor="middle" class="label">Spring Boot 后端</text>
+  <text x="600" y="195" text-anchor="middle" class="text">Controller / Service / Mapper</text>
+  <text x="600" y="225" text-anchor="middle" class="text">统一响应 + 全局异常</text>
+  <rect x="870" y="110" width="250" height="150" class="box amber"/>
+  <text x="995" y="155" text-anchor="middle" class="label">MySQL</text>
+  <text x="995" y="195" text-anchor="middle" class="text">sys_user / user_auth</text>
+  <text x="995" y="225" text-anchor="middle" class="text">唯一约束 + 逻辑删除</text>
+  <rect x="475" y="360" width="250" height="150" class="box purple"/>
+  <text x="600" y="405" text-anchor="middle" class="label">Redis</text>
+  <text x="600" y="445" text-anchor="middle" class="text">登录态 / 验证码</text>
+  <text x="600" y="475" text-anchor="middle" class="text">限流 / 失败计数</text>
+  <rect x="870" y="360" width="250" height="150" class="box blue"/>
+  <text x="995" y="405" text-anchor="middle" class="label">QQ 邮箱 SMTP</text>
+  <text x="995" y="445" text-anchor="middle" class="text">注册验证码</text>
+  <text x="995" y="475" text-anchor="middle" class="text">更换邮箱验证码</text>
+  <path d="M330 185 H475" class="line"/>
+  <path d="M725 185 H870" class="line"/>
+  <path d="M600 260 V360" class="line"/>
+  <path d="M725 435 H870" class="line"/>
+  <text x="390" y="170" text-anchor="middle" class="text">HTTP / JSON</text>
+  <text x="800" y="170" text-anchor="middle" class="text">JDBC</text>
+  <text x="665" y="315" text-anchor="middle" class="text">Sa-Token</text>
+  <text x="800" y="420" text-anchor="middle" class="text">SMTP</text>
+  <rect x="80" y="590" width="1040" height="80" class="box"/>
+  <text x="600" y="625" text-anchor="middle" class="label">请求链路</text>
+  <text x="600" y="655" text-anchor="middle" class="text">浏览器 → 路由守卫 → Axios → 后端拦截器 → Controller → Service → Mapper / Redis</text>
+</svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="820" viewBox="0 0 1200 820">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#475569"/></marker>
+    <style>
+      .title{font:700 30px 'Microsoft YaHei',sans-serif;fill:#0f172a}.label{font:700 21px 'Microsoft YaHei',sans-serif;fill:#0f172a}.text{font:18px 'Microsoft YaHei',sans-serif;fill:#334155}
+      .box{fill:#fff;stroke:#94a3b8;stroke-width:2;rx:14}.blue{fill:#eff6ff;stroke:#3b82f6}.green{fill:#f0fdf4;stroke:#22c55e}.amber{fill:#fffbeb;stroke:#f59e0b}.red{fill:#fef2f2;stroke:#ef4444}
+      .line{stroke:#475569;stroke-width:2;fill:none;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <text x="600" y="50" text-anchor="middle" class="title">邮箱注册流程</text>
+  <rect x="430" y="90" width="340" height="80" class="box blue"/>
+  <text x="600" y="125" text-anchor="middle" class="label">1. 用户提交邮箱</text>
+  <text x="600" y="152" text-anchor="middle" class="text">POST /api/auth/register/code</text>
+  <path d="M600 170 V215" class="line"/>
+  <rect x="380" y="215" width="440" height="110" class="box amber"/>
+  <text x="600" y="250" text-anchor="middle" class="label">2. 发送前检查</text>
+  <text x="600" y="280" text-anchor="middle" class="text">IP 每小时 20 次 + 同邮箱 60 秒一次</text>
+  <text x="600" y="307" text-anchor="middle" class="text">超限直接拒绝，不发送邮件</text>
+  <path d="M600 325 V370" class="line"/>
+  <rect x="380" y="370" width="440" height="110" class="box green"/>
+  <text x="600" y="405" text-anchor="middle" class="label">3. 生成并保存验证码</text>
+  <text x="600" y="435" text-anchor="middle" class="text">6 位随机数，Redis TTL 5 分钟</text>
+  <text x="600" y="462" text-anchor="middle" class="text">邮件发送失败则撤销验证码和发送锁</text>
+  <path d="M600 480 V525" class="line"/>
+  <rect x="430" y="525" width="340" height="80" class="box blue"/>
+  <text x="600" y="560" text-anchor="middle" class="label">4. 用户提交注册信息</text>
+  <text x="600" y="587" text-anchor="middle" class="text">邮箱 + 密码 + 验证码</text>
+  <path d="M600 605 V650" class="line"/>
+  <rect x="330" y="650" width="540" height="110" class="box"/>
+  <text x="600" y="685" text-anchor="middle" class="label">5. 后端校验并写入数据库</text>
+  <text x="600" y="715" text-anchor="middle" class="text">校验验证码 → BCrypt 加密 → 同一事务写两张表</text>
+  <text x="600" y="742" text-anchor="middle" class="text">唯一约束兜底并发注册，成功后消费验证码</text>
+  <path d="M870 705 H1010 V160 H770" class="line"/>
+  <rect x="910" y="90" width="240" height="80" class="box red"/>
+  <text x="1030" y="125" text-anchor="middle" class="label">失败路径</text>
+  <text x="1030" y="152" text-anchor="middle" class="text">限流 / 过期 / 重复邮箱</text>
+</svg>

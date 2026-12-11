@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="860" viewBox="0 0 1200 860">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#475569"/></marker>
+    <style>
+      .title{font:700 30px 'Microsoft YaHei',sans-serif;fill:#0f172a}.label{font:700 21px 'Microsoft YaHei',sans-serif;fill:#0f172a}.text{font:18px 'Microsoft YaHei',sans-serif;fill:#334155}
+      .line{stroke:#475569;stroke-width:2;fill:none;marker-end:url(#arrow)}.dash{stroke-dasharray:7 5}
+    </style>
+  </defs>
+  <text x="600" y="50" text-anchor="middle" class="title">登录与鉴权时序</text>
+  <rect x="80" y="90" width="220" height="60" class="label" fill="#eff6ff" stroke="#3b82f6" stroke-width="2" rx="12"/>
+  <text x="190" y="128" text-anchor="middle" class="label">浏览器</text>
+  <rect x="490" y="90" width="220" height="60" class="label" fill="#f0fdf4" stroke="#22c55e" stroke-width="2" rx="12"/>
+  <text x="600" y="128" text-anchor="middle" class="label">Spring Boot</text>
+  <rect x="900" y="90" width="220" height="60" class="label" fill="#faf5ff" stroke="#a855f7" stroke-width="2" rx="12"/>
+  <text x="1010" y="128" text-anchor="middle" class="label">Redis / MySQL</text>
+  <path d="M190 150 V790 M600 150 V790 M1010 150 V790" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 6"/>
+  <path d="M190 210 H600" class="line"/><text x="395" y="195" text-anchor="middle" class="text">1. 邮箱 + 密码</text>
+  <path d="M600 260 H1010" class="line"/><text x="805" y="245" text-anchor="middle" class="text">2. 查询用户与凭证</text>
+  <path d="M1010 310 H600" class="line"/><text x="805" y="295" text-anchor="middle" class="text">3. 返回 BCrypt 哈希与状态</text>
+  <path d="M600 360 H1010" class="line"/><text x="805" y="345" text-anchor="middle" class="text">4. 失败计数 / 锁定状态</text>
+  <path d="M600 420 H1010" class="line"/><text x="805" y="405" text-anchor="middle" class="text">5. 创建登录态，写入 token</text>
+  <path d="M1010 470 H600" class="line"/><text x="805" y="455" text-anchor="middle" class="text">6. 返回 token 与用户信息</text>
+  <path d="M600 520 H190" class="line"/><text x="395" y="505" text-anchor="middle" class="text">7. 保存 token</text>
+  <path d="M190 590 H600" class="line"/><text x="395" y="575" text-anchor="middle" class="text">8. 后续请求携带 satoken</text>
+  <path d="M600 640 H1010" class="line"/><text x="805" y="625" text-anchor="middle" class="text">9. 校验登录态与角色</text>
+  <path d="M1010 700 H600" class="line"/><text x="805" y="685" text-anchor="middle" class="text">10. 返回业务数据或 401 / 403</text>
+  <path d="M600 760 H190" class="line"/><text x="395" y="745" text-anchor="middle" class="text">11. 更新页面或清理登录态</text>
+  <text x="600" y="825" text-anchor="middle" class="text">关键点：前端路由守卫只是体验优化，真正的安全边界必须在后端。</text>
+</svg>

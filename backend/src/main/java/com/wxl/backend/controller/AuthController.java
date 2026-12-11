@@ -1,8 +1,11 @@
 package com.wxl.backend.controller;
 
+import java.util.List;
+
 import com.wxl.backend.common.Result;
 import com.wxl.backend.dto.LoginRequest;
 import com.wxl.backend.dto.LoginResponse;
+import com.wxl.backend.dto.PermissionVO;
 import com.wxl.backend.dto.RegisterRequest;
 import com.wxl.backend.dto.RegisterResponse;
 import com.wxl.backend.dto.SendCodeRequest;
@@ -60,5 +63,17 @@ public class AuthController {
     @GetMapping("/me")
     public Result<UserInfo> me() {
         return Result.success(authService.currentUser());
+    }
+
+    @Operation(summary = "当前用户权限标识", description = "返回当前用户拥有的 perms 列表；admin 角色拥有全部权限")
+    @GetMapping("/permissions")
+    public Result<List<String>> permissions() {
+        return Result.success(authService.currentPermissions());
+    }
+
+    @Operation(summary = "当前用户菜单树", description = "返回目录和菜单，用于前端动态路由；按钮不在其中")
+    @GetMapping("/menus")
+    public Result<List<PermissionVO>> menus() {
+        return Result.success(authService.currentMenus());
     }
 }
